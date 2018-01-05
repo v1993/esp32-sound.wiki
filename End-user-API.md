@@ -103,5 +103,5 @@ All of them have prototype `void func(void)` and they just apply selected operat
 
 Read more about your implementation interface it its documentation.
 ## `repeat`
-    `bool repeat = false`
+    bool repeat = false
 This is standart member variable for all `SoundProvider`s. If it is `true`, then track will restart when it will reach its end, until you stop it explicitly.
