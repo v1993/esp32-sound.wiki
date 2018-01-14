@@ -1,7 +1,7 @@
 #### Common:
-[[Home]]  
+* **[[Home]]**
 #### End-user
-[[End user API]]  
+* **[[End user API]]**
 #### Developers and contributors
-[[Dev notes]]  
-[[Provider creation overview]]
+* **[[Dev notes]]**
+* **[[Provider creation overview]]**
