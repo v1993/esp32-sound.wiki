@@ -1,4 +1,4 @@
-#### Common:
+#### Common
 * **[[Home]]**
 #### End-user
 * **[[End user API]]**
