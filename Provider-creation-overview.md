@@ -49,10 +49,12 @@ So, you should use it that way:
 # Task wrapper for most common usage
 In most cases base API is too complicated, so it is much better to use wrapper. It implements easier API. So a piece of code, again:
 
-		// TASK PROVIDER INTERFACE START
-	virtual void task_start() {};
+	// TASK PROVIDER INTERFACE START
+	virtual void task_prestart() {};
+	virtual void task_poststart() {};
 	virtual void task_code() = 0;
-	virtual void task_stop() {};
+	virtual void task_prestop() {};
+	virtual void task_poststop() {};
 	// TASK PROVIDER INTERFACE END
 
 	// PROVIDER CONTROL INTERFACE START
@@ -68,10 +70,8 @@ In most cases base API is too complicated, so it is much better to use wrapper. 
 
 It implements `provider_start()` and `provider_stop()`, so you still can redefine other methods.
 
-Now custom code for start and stop is optional and should be implemented in `task_start()` and `task_stop()`.
+Main part of code is placed in `task_code()`. Task starts in `provider_start()`. It doesn't need to stop itself at the end, but still must call `postControl()`. If you don't leave function or want emergency stop, call `stopFromTask()`. If you want to do something with your task by youself, its handle stored in `taskHandle`, but make shure that it isn't `NULL`.
 
-Main part of code is placed in `task_code()`. Task starts on `provider_start()` after executing `task_start()`. It doesn't need to stop itself at the end, but still must call `postControl()`. If you don't leave function or want emergency stop, call `stopFromTask()`. If you want to do something with your task by youself, its handle stored in `taskHandle`, but make shure that it isn't `NULL`.
-
-`task_stop()` calls only in case of stop by extrenal source **AFTER** finishing of task, and should clear all non-cleared extrenal data, like allocated memory.
+Now custom code for start and stop is optional and should be implemented in `task_*start()` and `task_*stop()`. As you can understand, `task_pre*()` calls before starting/stopping, and `task_post*()` after.
 
 If default `stackSize` is too small, you always can increace it.
