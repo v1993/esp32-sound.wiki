@@ -4,7 +4,7 @@ This module does what it name say — it implements totally flexible support for
 
 It operate on two basic classes: `SoundMixer`, which mix channels and out audio and `SoundProvider` - abstract class for implementing sources.
 
-**Important note: you should carry about `SoundProvider`s by youself — keep it in memory until you sure, that it will never be accessed (it finished or you stopped it). Rememer, that it is NOT safe to remove it from memory when `state(provider_cannel) != STOPPED`**.
+**Important note: you should carry about `SoundProvider`s by youself — keep it in memory until you sure, that it will never be accessed (it finished or you stopped it). Rememer, that it is NOT safe to remove it from memory when `state(provider_cannel) != STOPPED`. In next version (which is in development and will be in master soon) I will use `std::shared_ptr`**
 
 # End-user manual
 If you just want to integrate this library into your programm, it should be easy. Follow this steps:
