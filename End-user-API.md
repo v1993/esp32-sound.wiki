@@ -78,12 +78,12 @@ Get `vol`ume of `channel`.
 
 ## Read channel's state
 ### `state`
-    SoundState_t state(SoundChNum channel)
+    SoundState state(SoundChNum channel)
 Get current state of `channel`. It can be: `STOPPED`, `PAUSED` or `PLAYING`.
 #### Arguments
 1. `channel` — id of channel. 
 #### Example
-    SoundState_t st = mixer.state(0) // Read state of channel 0 into st
+    SoundState st = mixer.state(0) // Read state of channel 0 into st
 
 ## Auto-select channel
 ### `playAuto`
